@@ -33,8 +33,9 @@ STORE_FORMATS = {
 }
 # The default Storage Location; a run refuses it until it's replaced with a real store location.
 PLACEHOLDER_STORE = "s3://bucket/prefix"
-BUNDLED_MODELS = Path(__file__).resolve().parents[1] / "models"
 DATA_DIR = Path("/data")
+# The CellTypist .pkl files come from a data asset attached at this mount.
+MODELS_DIR = DATA_DIR / "celltypist_models"
 AIFI_L1 = "pbmc_clean_AIFI_L1_2024"
 AIFI_MODELS = f"{AIFI_L1},pbmc_clean_AIFI_L2_2024,pbmc_clean_AIFI_L3_2024"
 IMMUNE_ALL = "Immune_All_High,Immune_All_Low"
@@ -129,7 +130,7 @@ class Settings:
     create_roots: str = "/results,/scratch"
     celltypist_models: str = AIFI_MODELS
     celltypist_pkl: str = ""  # custom CellTypist .pkl file(s); used instead of celltypist_models when given
-    models_dir: str = str(BUNDLED_MODELS)
+    models_dir: str = str(MODELS_DIR)
     run_scrublet: bool = True
     run_celltypist: bool = True
     random_seed: int = 6767

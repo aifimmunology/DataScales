@@ -89,7 +89,7 @@ S3 prefix (attach an AWS secret with write access) or a `/results/<name>` path, 
     1.59 GB, so plan for about 3× the size of X.
   - Raw samples added to a store seeded from an existing AnnData keep only the columns the store has.
 - **Spatial samples:** pick **None** for the Celltypist model, or give a custom `.pkl` trained for
-  your gene panel. The bundled models are PBMC whole-transcriptome models and give meaningless
+  your gene panel. The AIFI and Immune_All models are PBMC whole-transcriptome models and give meaningless
   labels on a 300–5,000-gene panel.
 - **A store you'll keep adding to belongs on S3.** A store in `/scratch` or `/results` is warned
   about on every run: `/scratch` is cleared when the run ends, and a store in `/results` can be saved
@@ -184,16 +184,16 @@ Scrublet scores already in an input file are recomputed, so every sample is labe
 
 ## CellTypist models
 
-`code/models/` bundles the five models from
-[tenx-scrna-pipeline](https://github.com/aifimmunology/tenx-scrna-pipeline/tree/main/models)
-(a private repo, so they ship with the capsule). `SOURCE.json` records the commit and each file's
-SHA-256, and a test checks them.
+The models come from a data asset attached at `/data/celltypist_models`, holding the five `.pkl`
+files from [tenx-scrna-pipeline](https://github.com/aifimmunology/tenx-scrna-pipeline/tree/main/models)
+(commit `ce24e2d`). Set `MODELS_DIR` to use another folder. A missing model stops the run before the
+store is touched.
 - **Default:** the AIFI PBMC models `pbmc_clean_AIFI_L1_2024` (9 types), `_L2_2024` (29) and
   `_L3_2024` (71). They take about 5 s together per 25k-cell sample.
-- **Also bundled:** `Immune_All_High` and `Immune_All_Low`.
+- **Also in the asset:** `Immune_All_High` and `Immune_All_Low`.
 - **Choosing models:** the app panel's dropdown picks one of four sets: AIFI L1, L2, L3 (default),
   AIFI L1 only, `Immune_All_High` and `Immune_All_Low`, or None (no CellTypist). Outside the panel,
-  `CELLTYPIST_MODELS` also takes names from this folder or `.pkl` paths, comma-separated.
+  `CELLTYPIST_MODELS` also takes names from that folder or `.pkl` paths, comma-separated.
 - **Custom models:** the panel's optional **Custom Celltypist model** field (`CELLTYPIST_PKL`) takes
   `.pkl` files, which replace the dropdown. A relative path is looked up under `/data`. The file
   name names the label columns (`<name>_label`, `<name>_prob`), so a store keeps the same file.
@@ -300,7 +300,6 @@ code/ingest/
 ├── prepare.py        store contract, QC/CellTypist/Scrublet, gene policy, staging raw samples and existing objects
 ├── store.py          icechunk and plain-zarr stores behind one interface; recorded sample sources
 └── tests/            test_inputs, test_prepare (unit), test_run (end to end, both store kinds)
-code/models/          the bundled CellTypist models and their SOURCE.json
 code/Icechunk_annizarr_notebook.ipynb   explore a store: history, cells per sample, loading cells, old versions
 ```
 

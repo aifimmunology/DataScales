@@ -262,7 +262,7 @@ Run all three tracks before calling work done; subagents can run them in paralle
   | ingest | page (`requirements.txt`, `environment.yml`) | scanpy, celltypist, scrublet (pip); `python-annoy`, `gh` (conda) |
   | qc | page (`requirements.txt`) | scanpy, leidenalg, igraph, umap-learn (downsampled embedding); pyarrow, matplotlib, seaborn |
   | process | page (`requirements.txt`) | RAPIDS, torch and scvi-tools, pinned (§10); squidpy, spatialdata, omnipath for the tutorial notebooks |
-  | spatial_ingest | page (`requirements.txt`) | spatialdata 0.8.0, spatialdata-io 0.7.1 (+ vendored Atera reader), scanpy, celltypist, geopandas, pyarrow, s3fs (spatial_ingest spec §3S.11) |
+  | spatial_ingest | page (`requirements.txt`) | spatialdata 0.9.0, spatialdata-io 0.7.2 (+ vendored Atera reader), scanpy, celltypist, geopandas, pyarrow, s3fs (spatial_ingest spec §3S.11) |
 
 - **CPU capsules:** transitive dependencies aren't locked. A released image is built once and frozen; if
   a rebuild breaks, pin the offending package on the page.

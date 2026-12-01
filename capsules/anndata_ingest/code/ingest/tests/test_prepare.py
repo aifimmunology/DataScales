@@ -1,6 +1,4 @@
-"""The store contract, annotation, the gene policy, and the bundled CellTypist models."""
-import hashlib
-import json
+"""The store contract, annotation and the gene policy."""
 
 import anndata as ad
 import numpy as np
@@ -10,7 +8,6 @@ import scipy.sparse as sp
 import scrublet
 
 import prepare
-from config import BUNDLED_MODELS
 
 
 def test_scrublet_without_threshold_keeps_scores_and_leaves_calls_na(monkeypatch):
@@ -97,8 +94,3 @@ def test_fitting_handles_duplicate_gene_names():
     fitted = prepare.conform_var(sample, ["B", "A", "C"])
     assert fitted.X.toarray().tolist() == [[2, 1, 0]] and fitted.X.dtype == np.uint32
 
-
-def test_bundled_models_match_their_recorded_source():
-    source = json.loads((BUNDLED_MODELS / "SOURCE.json").read_text())
-    found = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in BUNDLED_MODELS.glob("*.pkl")}
-    assert found == source["sha256"]

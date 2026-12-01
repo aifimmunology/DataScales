@@ -178,7 +178,7 @@ Fields, passed positionally in this order (as `anndata_ingest` §3.2 in `../annd
 - **`/results`:**
   - `spatial_ingest_summary.csv`, one row per sample handled this run: `sample_id`, input type, source path, status (appended / skipped / repaired), cells, genes in panel, genes shared with the joint table, mean genes, mean `total_counts`, number of CellTypist labels, seconds;
   - `spatial_ingest_run.json`: parameters, store (and S3 prefix), repair actions, appended and skipped samples, fitting per sample, totals (samples, cells, store size), versions (spatialdata, spatialdata-io, vendored Atera commit, annizarr, zarr), timestamps, peak memory.
-- **Environment** (CPU image, `../CLAUDE.md` §6.3): `spatialdata 0.8.0`, `spatialdata-io 0.7.1` plus the vendored Atera reader, the shared pins of `../CLAUDE.md` §6.2 (zarr 3.4.x: §6.2 pins 3.4.1, the tests ran on 3.4.2; check 3.4.1 in the first build), `annizarr 0.2.4`, scanpy, celltypist, geopandas, pyarrow, s3fs, boto3, pytest.
+- **Environment** (CPU image, `../CLAUDE.md` §6.3): `spatialdata 0.9.0`, `spatialdata-io 0.7.2` plus the vendored Atera reader, the shared pins of `../CLAUDE.md` §6.2 (zarr 3.4.x: §6.2 pins 3.4.1, the tests ran on 3.4.2; check 3.4.1 in the first build), `annizarr 0.2.4`, scanpy, celltypist, geopandas, pyarrow, s3fs, boto3, pytest.
 - **Resources:** ~16 GB peak per Xenium Prime 5K sample (14 GB measured), so a class with ≥ 32 GB RAM for Prime 5K or Atera; `/scratch` sized for the store copy plus the largest unzipped bundle.
 
 ### 3S.12 Prototype pointers (ephemeral: `/scratch` only, not in the repo)

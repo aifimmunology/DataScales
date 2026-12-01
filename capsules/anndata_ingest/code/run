@@ -9,7 +9,7 @@
 #   4  origin of s3       writable s3://bucket/prefix behind a read-only icechunk data asset (optional)
 #   5  new store format   Auto (.zarr path is zarr, else icechunk) | Icechunk | Zarr; only for a new store
 #   6  celltypist model   a dropdown option (AIFI L1, L2, L3 | AIFI L1 | Immune_All High and Low | None),
-#                         or model names in code/models / .pkl paths, comma-separated (raw samples only)
+#                         or model names in /data/celltypist_models / .pkl paths, comma-separated (raw samples only)
 #   7  custom .pkl        CellTypist .pkl file(s) used instead of the dropdown (optional, raw samples only)
 # The default store, s3://bucket/prefix, is a placeholder: replace it with your own S3 prefix (attach an AWS secret)
 # or a /results path, or the run stops at the store.

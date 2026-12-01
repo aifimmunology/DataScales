@@ -309,6 +309,6 @@ code/spatial_ingest/
 ```
 
 **Environment:** `environment/requirements.txt` pins the packages (with `pixi.toml` beside it): spatialdata
-0.8.0, spatialdata-io 0.7.1, annizarr, zarr, anndata, scanpy, CellTypist, geopandas, pyarrow, boto3, moto
+0.9.0, spatialdata-io 0.7.2, annizarr, zarr, anndata, scanpy, CellTypist, geopandas, pyarrow, boto3, moto
 for the S3 tests. Private APIs of these pins that the code uses are listed in `tests/test_run.py`, which
 fails when a pin bump moves one.

@@ -286,7 +286,6 @@ def drop_tables(path: Path) -> Path:
 
 def sample_table(path: Path, sid: str, genes: list[str], n: int, seed: int, dtype=np.int32) -> Path:
     t = sd_table(n, genes, seed, f"{sid}_cells", dtype=dtype)
-    t.obs["cell_id"] = [f"cell{i}" for i in range(n)]
     t.obs["sample_id"] = pd.Categorical([sid] * n)
     t.obs["total_counts"] = np.asarray(t.X.sum(1)).ravel().astype(np.float64)
     t.obs["n_genes_by_counts"] = np.diff(t.X.indptr).astype(np.int64)

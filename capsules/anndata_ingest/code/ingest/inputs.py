@@ -304,7 +304,8 @@ def model_files(settings: Settings) -> tuple[list[Path], list[str]]:
     models = settings.model_files()
     missing = [str(m) for m in models if not m.is_file()]
     if missing:
-        return models, [f"CellTypist models not found: {missing} (models_dir is {settings.models_dir}). The "
+        return models, [f"CellTypist models not found: {missing} (models_dir is {settings.models_dir}); attach the "
+                        "CellTypist models data asset at /data/celltypist_models. The "
                         f"Celltypist Model options are {list(CELLTYPIST_PRESETS)}; a custom model is a .pkl path."]
     if models:
         source = ("custom .pkl, used instead of the Celltypist Model option" if settings.celltypist_pkl
