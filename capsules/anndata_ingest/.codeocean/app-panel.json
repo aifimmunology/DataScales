@@ -1,0 +1,110 @@
+{
+	"version": 1,
+	"categories": [
+		{
+			"id": "sxamMh7IcKwbGyOs",
+			"name": "Sample Information",
+			"description": "What you're adding: raw samples or existing AnnData / SpatialData tables.",
+			"icon": "🧫"
+		},
+		{
+			"id": "hNshNesucRS8w1XA",
+			"name": "Output Storage",
+			"description": "Where the samples are stored.",
+			"icon": "🗄️"
+		},
+		{
+			"id": "JQPe5zIaMaeicuwR",
+			"name": "Run params",
+			"description": "CellTypist labels for raw samples. Ignored for existing tables.",
+			"icon": "⚙️"
+		}
+	],
+	"parameters": [
+		{
+			"id": "Ty3nRk8wQp2LmZa6",
+			"category": "sxamMh7IcKwbGyOs",
+			"name": "Input type",
+			"description": "Raw samples get QC metrics, CellTypist labels and Scrublet scores. Existing tables are added as they are, with nothing recomputed.",
+			"help_text": "Both kinds can go in the same store. Samples are identified by their sample_id column, or by file name if there isn't one. Set SAMPLE_COLUMN to use a different column.",
+			"type": "list",
+			"value_type": "string",
+			"default_value": "Raw samples (QC, CellTypist, Scrublet)",
+			"extra_data": [
+				"Raw samples (QC, CellTypist, Scrublet)",
+				"Existing AnnData or SpatialData table (as is)"
+			]
+		},
+		{
+			"id": "aqK0Q6vLFi4lB9bh",
+			"category": "sxamMh7IcKwbGyOs",
+			"name": "List of paths to samples",
+			"description": "Files, folders or globs, separated by commas. Accepts .h5, .h5ad, AnnData .zarr and SpatialData .zarr. EX: /data/samples, /data/atlas.h5ad",
+			"help_text": "Paths must be inside attached data assets. Folders aren't searched recursively. Samples already in the store are skipped. MuData isn't supported.",
+			"type": "text",
+			"value_type": "string",
+			"default_value": "/data/samples"
+		},
+		{
+			"id": "4I12NzX5Uo8yP6oM",
+			"category": "hNshNesucRS8w1XA",
+			"name": "Storage Location",
+			"description": "Icechunk repo or .zarr folder to add samples to. Accepts a data asset, local path or s3://bucket/prefix. Created if it doesn't exist.",
+			"help_text": "Use S3 for a store you'll keep adding to. /data is read-only, a store in /results becomes read-only once saved as a data asset, and /scratch is cleared when the run ends.",
+			"type": "text",
+			"value_type": "string",
+			"default_value": "s3://bucket/prefix",
+			"required": true
+		},
+		{
+			"id": "CwzYftWPQ5bWqno2",
+			"category": "hNshNesucRS8w1XA",
+			"name": "Origin of s3 (optional)",
+			"description": "S3 location to write to when the storage is a read-only data asset linked to a bucket. EX: s3://bucket/prefix",
+			"help_text": "Only needed for an external data asset with a linked S3 bucket.",
+			"type": "text",
+			"value_type": "string",
+			"pattern": "^(s3://.+)?$"
+		},
+		{
+			"id": "Fq3sTz8LmW2kXc5R",
+			"category": "hNshNesucRS8w1XA",
+			"name": "New store format",
+			"description": "Format of the store when it doesn't exist yet. Ignored for an existing store, which keeps its format.",
+			"help_text": "Auto makes a .zarr path a plain AnnData zarr and anything else an icechunk repo. Icechunk keeps a history of every run; a plain zarr must be a local path, not S3.",
+			"type": "list",
+			"value_type": "string",
+			"default_value": "Auto (.zarr path is zarr, else icechunk)",
+			"extra_data": [
+				"Auto (.zarr path is zarr, else icechunk)",
+				"Icechunk",
+				"Zarr"
+			]
+		},
+		{
+			"id": "d7VFKtzWt1oafeYk",
+			"category": "JQPe5zIaMaeicuwR",
+			"name": "Celltypist Model",
+			"description": "CellTypist models used to label the cells. A store only accepts the option it was created with.",
+			"type": "list",
+			"value_type": "string",
+			"default_value": "AIFI L1, L2, L3 celltypes",
+			"extra_data": [
+				"AIFI L1, L2, L3 celltypes",
+				"Only AIFI L1 celltypes",
+				"CellTypist Immune_All High and Low labels",
+				"None"
+			]
+		},
+		{
+			"id": "Pk7xQm2RcTn4LwVb",
+			"category": "JQPe5zIaMaeicuwR",
+			"name": "Custom Celltypist model (.pkl, optional)",
+			"description": "Your own CellTypist model instead of the dropdown, e.g. for a spatial gene panel. Separate several with commas. EX: /data/models/my_model.pkl",
+			"help_text": "Leave empty to use the dropdown. The file name sets the label column names, so keep using the same file for a store.",
+			"type": "text",
+			"value_type": "string",
+			"pattern": "^(.+\\.pkl\\s*(,\\s*.+\\.pkl\\s*)*)?$"
+		}
+	]
+}

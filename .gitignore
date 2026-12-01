@@ -5,6 +5,7 @@ __pycache__/
 dev/benchmark*
 CLAUDE*
 .claude/
+!capsules/CLAUDE.md
 *0*.json
 comparisons/
 query_results/
@@ -239,3 +240,6 @@ __marimo__/
 
 # Keep raw benchmark-run JSONs in the findings dirs (overrides *0*.json above)
 !benchmarking_results/**/*.json
+
+# capsule pixi.toml files are kept without a lock
+capsules/**/pixi.lock
