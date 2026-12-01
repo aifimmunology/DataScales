@@ -1,7 +1,7 @@
 # scizarr-ic
 
 > **Legacy copy, kept for tracking.** This tool was merged into **AnniZarr**, which now lives in its own
-> repository: https://github.com/A-Jolly-Holly/annizarr (`pip install annizarr` once it is published). The code
+> repository: https://github.com/A-Jolly-Holly/annizarr (`pip install annizarr`). The code
 > below is frozen at its last standalone version (0.3.0) so the history stays reproducible; use annizarr
 > for anything new.
 >

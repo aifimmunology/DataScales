@@ -1,6 +1,6 @@
 {
   "name": "datascales-skills",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "description": "Skills for large single-cell and spatial analysis with the DataScales workflow: AnnData on Zarr built with annizarr, Icechunk history, and rapids-singlecell on a GPU, on any machine. For support go to Team TODO-team/TODO-channel. Maintainers: TODO-email.",
   "author": {
     "name": "Alex Holly"

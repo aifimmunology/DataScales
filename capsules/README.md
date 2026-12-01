@@ -4,6 +4,13 @@ Sources for the Code Ocean capsules: `anndata_ingest` (formerly `ingest`), `qc`,
 `spatial_ingest`. Rules shared by every capsule (layout, conventions, environments, git, testing) are
 in [CLAUDE.md](CLAUDE.md); each capsule's design and findings are in its own `spec.md`.
 
+Every store operation in the capsules goes through [annizarr](https://github.com/A-Jolly-Holly/annizarr)
+([docs](https://a-jolly-holly.github.io/annizarr/)). To run the same steps outside Code Ocean with
+an AI agent, use the [`datascales-skills`](../plugins/datascales-skills/README.md) plugin. Its skills
+use the same branch names as the capsules: every cell on `main`, curated cells on `qc`. Its map
+(`skills/datascales-workflow/map.md`) describes each capsule in one line; update it when a capsule's
+inputs or outputs change.
+
 ## Environments
 
 Each capsule's environment is set on its Code Ocean **environment page**. These files are copies, so the

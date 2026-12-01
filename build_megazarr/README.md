@@ -62,7 +62,7 @@ disk you have; sequentially, peak usage is one staged file. Start with the bigge
 memory-bounded:
 
 ```bash
-cd tools/convert-to-zarr          # the tool has its own pixi env
+cd dev_tools/convert-to-zarr      # the tool has its own pixi env
 pixi run convert-to-zarr convert-h5ad --input <staged.h5ad> --output <sorted.zarr> \
   --backed --overwrite --sparse-flat-chunk <derived, see below> \
   --sort-by <your keys>
@@ -120,3 +120,11 @@ The v2 build (`~/megazarr/JOIN_SPEC2.md`) takes obs verbatim from that parquet. 
 disappear as a result: MM was re-exported with the full 33,538 genes so there is no gene
 intersection, and the per-cohort row filters make the cohorts disjoint so there is no barcode
 dedup. Duplicate cells now resolve to the SoundLife copy.
+
+## Related
+
+- This build used `convert-to-zarr`, now frozen. For a new build use
+  [annizarr](https://github.com/A-Jolly-Holly/annizarr): `annizarr convert`, then `annizarr sort --by <keys>`,
+  and `annizarr append` for later cohorts.
+- The [`zarr-for-single-cell`](../plugins/datascales-skills/skills/zarr-for-single-cell/SKILL.md) skill
+  of the `datascales-skills` plugin covers the layout, sort order and chunk choices for an AI agent.
