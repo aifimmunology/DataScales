@@ -1,0 +1,13 @@
+{
+  "name": "datascales",
+  "owner": { "name": "Alex Holly" },
+  "metadata": { "description": "Claude Code plugins from the DataScales project at the Allen Institute for Immunology." },
+  "plugins": [
+    {
+      "name": "datascales-skills",
+      "source": "./plugins/datascales-skills",
+      "description": "Skills for large single-cell and spatial analysis: AnnData on Zarr with annizarr, Icechunk history, rapids-singlecell on a GPU.",
+      "category": "science"
+    }
+  ]
+}
