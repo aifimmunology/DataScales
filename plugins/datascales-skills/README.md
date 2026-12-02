@@ -4,7 +4,7 @@ Skills that help an agent build a workflow with `rapids-singlecell`, Zarr and Ic
 large single-cell and spatial data, as the DataScales team at the Allen Institute for
 Immunology runs it. They teach the tools and work on any machine.
 
-**Owning team:** TODO (team name and support channel).
+**Owning team:** Neuro Immunology
 
 ## Install
 

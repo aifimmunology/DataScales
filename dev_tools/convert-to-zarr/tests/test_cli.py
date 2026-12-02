@@ -1,7 +1,7 @@
 """CLI-surface tests: the repo layout and flag set downstream consumers install against.
 
 Consumers outside this repo (e.g. the umap app) clone DataScales, install this tool
-from ``tools/convert-to-zarr``, and shell out to the ``convert-to-zarr`` console script. That
+from ``dev_tools/convert-to-zarr``, and shell out to the ``convert-to-zarr`` console script. That
 coupling is invisible to the Python-API tests: a moved directory, a renamed entry point, or a
 dropped flag fails at their runtime, not at import. So these drive the real CLI via subprocess.
 """
@@ -21,7 +21,7 @@ import zarr
 
 TOOL_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = TOOL_DIR.parents[1]
-TOOL_SUBDIR = "tools/convert-to-zarr"
+TOOL_SUBDIR = "dev_tools/convert-to-zarr"
 CLI_NAME = "convert-to-zarr"
 
 N_OBS, N_VARS = 12, 7

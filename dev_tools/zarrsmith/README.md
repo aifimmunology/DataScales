@@ -9,11 +9,11 @@ Design notes and the op-by-op spec are in [zarrsmith-buildspec.md](zarrsmith-bui
 
 ## Install
 
-Requires Python 3.10+. Run commands from this tool's directory (`tools/zarrsmith`) after
+Requires Python 3.10+. Run commands from this tool's directory (`dev_tools/zarrsmith`) after
 cloning; the local `convert-to-zarr` checkout is installed automatically as a path dependency.
 
 ```bash
-cd tools/zarrsmith
+cd dev_tools/zarrsmith
 pixi install
 ```
 

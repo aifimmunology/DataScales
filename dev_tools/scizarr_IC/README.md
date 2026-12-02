@@ -18,7 +18,7 @@ a notebook or a script. Repos live in a local directory or an object store
 ## Install
 
 ```bash
-pip install .            # from tools/scizarr_IC
+pip install .            # from dev_tools/scizarr_IC
 pip install '.[s3]'      # adds boto3, only needed for Repo.copy to/from s3://
 ```
 

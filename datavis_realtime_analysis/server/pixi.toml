@@ -1,5 +1,5 @@
 # Backend env. linux-64 (the GPU image) gets the rapids pipeline via NVIDIA
-# cu13 wheels — same setup as tools/rapids-benchmark; osx-arm64 is the CPU-only
+# cu13 wheels — same setup as dev_tools/rapids-benchmark; osx-arm64 is the CPU-only
 # backend for local dev.
 [workspace]
 channels = ["conda-forge"]

@@ -6,10 +6,10 @@ config/storage/encoding layer).
 
 ## Decisions (locked)
 
-- **Split (2026-09):** two tools again. `tools/convert-to-zarr` owns creation
+- **Split (2026-09):** two tools again. `dev_tools/convert-to-zarr` owns creation
   (`convert-to-zarr convert-h5ad|convert-10x-h5|concat-h5ads` — the public surface the repo
   workflows/tests pin) plus the shared core modules (sources/writers/engine/layout/config/
-  storage/validation/errors/sorting). `tools/zarrsmith` owns editing
+  storage/validation/errors/sorting). `dev_tools/zarrsmith` owns editing
   (`zarrsmith add-expr|rechunk|sort|append`) and depends on convert-to-zarr as a local path
   dependency — the core lives once.
 - Name: **zarrsmith** for the editing tool.
@@ -84,7 +84,7 @@ constant, rechunk of layers/raw/sharded arrays, memory-bound assertions.
 ## Module map (post-split)
 
 ```
-tools/convert-to-zarr/src/convert_to_zarr/   # creation + the shared core
+dev_tools/convert-to-zarr/src/convert_to_zarr/   # creation + the shared core
 ├── cli.py         convert-h5ad | convert-10x-h5 | concat-h5ads (thin)
 ├── config.py      frozen dataclasses + TOML/YAML + CLI overrides + _resolve_backend_cfg
 ├── storage.py     plain-zarr / icechunk open_output_store + finalize
@@ -97,7 +97,7 @@ tools/convert-to-zarr/src/convert_to_zarr/   # creation + the shared core
 ├── sorting.py     _compute_sort + eager/streamed sort core (used by convert --sort-by)
 └── ops/           convert, concat
 
-tools/zarrsmith/src/zarrsmith/               # editing (this tool); core via path dependency
+dev_tools/zarrsmith/src/zarrsmith/               # editing (this tool); core via path dependency
 ├── cli.py         add-expr | rechunk | sort | append (thin)
 ├── expr.py        add_expr_layer
 ├── rechunk.py     rechunk_store
