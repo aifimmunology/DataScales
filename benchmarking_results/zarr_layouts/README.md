@@ -6,11 +6,11 @@ threading**. All runs query the same **2,000,000 × 34,000 float32** atlas (~5% 
 to GCS (`gs://rapid-zarr_storage/`) in seven layouts, changing one variable at a time.
 
 **Instrument:** every number was produced by
-[`tools/zarr-query-bench`](../../tools/zarr-query-bench/README.md) (`pixi run zarr-bench`),
+[`dev_tools/zarr-query-bench`](../../dev_tools/zarr-query-bench/README.md) (`pixi run zarr-bench`),
 which times *read + convert-to-final-format* and splits each run's wall into **I/O**
 (fetch-interval union), **CPU** (decompress/gather), and **convert** (the `.toarray()`/
 `.tocsr()` tax). Stores were built with
-[`tools/convert-to-zarr`](../../tools/convert-to-zarr/README.md) (`--sort-by` for the sorted
+[`dev_tools/convert-to-zarr`](../../dev_tools/convert-to-zarr/README.md) (`--sort-by` for the sorted
 variants). `results/` holds the raw per-run JSON; `figures/` the plots.
 
 **Stores under test** (figure label ↔ store file):
@@ -139,7 +139,7 @@ read is 2.4–3.2 s from CSR stores vs ~120–128 s from dense or CSC (51–54×
 
 ## Reproducing
 
-From `tools/zarr-query-bench` (full flags in its [README](../../tools/zarr-query-bench/README.md)):
+From `dev_tools/zarr-query-bench` (full flags in its [README](../../dev_tools/zarr-query-bench/README.md)):
 
 ```bash
 # Finding 1 — native reads, either axis

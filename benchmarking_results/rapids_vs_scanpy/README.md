@@ -6,7 +6,7 @@ from Zarr via Dask, and **rapids-singlecell on a multi-GPU dask-cuda cluster** r
 same Zarr store.
 
 **Instrument:** every number was produced by
-[`tools/rapids-benchmark`](../../tools/rapids-benchmark/README.md) (`rapids_benchmark.py`
+[`dev_tools/rapids-benchmark`](../../dev_tools/rapids-benchmark/README.md) (`rapids_benchmark.py`
 per-step timings + `sweep_single_gpu.sh` sweeps) — see its README for flags and usage.
 `results/` holds raw sweeps; `figures/` the plots.
 

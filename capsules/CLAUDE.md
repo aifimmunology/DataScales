@@ -21,7 +21,7 @@ spatial ingest that builds one SpatialData object from Xenium and Atera bundles:
 |---|---|---|---|---|
 | 1 | `anndata_ingest/` | CPU, sized to the largest **sample** | `main` | Two input types: raw samples (.h5, .h5ad, SpatialData tables) get per-sample QC metrics, CellTypist, Scrublet; existing AnnData / SpatialData tables go in as they are. Both append to one AnnData store. No whole-store analysis |
 | 1S | `spatial_ingest/` | CPU, `large` (64 GB); ≤ ~12 GB peak per sample with the streamed matrix | one joint SpatialData `.zarr` on a local path, or synced to an `s3://` prefix (never icechunk) | Append Xenium/Atera bundles (folders, `.zip`, `.tar.gz`, GEO-style files; kind detected automatically) and existing SpatialData with a table (single- or multi-sample, split per sample): per-sample elements and table, plus one joint single-cell table over the union of genes |
-| 2 | `qc/` | CPU; I/O-bound when applying | nothing by default; with `apply`, a commit on `main` (icechunk) or a new zarr | QC report for proposed thresholds, with a downsampled embedding. With `apply` and reviewed decisions, writes the passing cells as the curated object |
+| 2 | `qc/` | CPU; I/O-bound when applying | nothing by default; with `apply`, the curation branch `qc` (icechunk; `main` is never touched) or a new zarr | QC report for proposed thresholds, with a downsampled embedding. With `apply` and reviewed decisions, writes the passing cells as the curated object |
 | 3 | `process/` | **GPU, CUDA 13** (rapids-singlecell + Dask, scvi-tools) | a new zarr, or a commit (icechunk) | First the shared RAPIDS environment with guide notebooks (out-of-core scRNA, spatial); optionally an App Panel / Reproducible Run pipeline: PCA (± harmony) or scVI, then neighbors, UMAP, leiden |
 
 ```
@@ -34,7 +34,7 @@ samples ─► ingest ─► main (raw, all cells)
                   qc (apply) ◄───────────────┘
                        │
                        ▼
-        main, new commit (curated cells only; raw tagged and kept in history)
+        branch qc (curated cells only; main keeps every cell)
                        │
               process notebooks ─► + embeddings, clusters (new zarr, or a commit)
 ```
@@ -51,12 +51,15 @@ samples ─► ingest ─► main (raw, all cells)
 
 ## Git and publishing
 
-- Commit and push only DataScales branch `codeocean_capsules`, as the user (Alex Holly). Never
-  commit in a Code Ocean capsule checkout such as `/root/capsule`.
+- The capsules are on `main` since 2026-12-01 (pull request 31, from `codeocean_capsules`). Do capsule
+  work on a branch off `main`, never on `main` itself; it reaches `main` by pull request. Commit as the
+  user (Alex Holly). Never commit in a Code Ocean capsule checkout such as `/root/capsule`.
 - Keep commits extremely sparse: one per body of work. No Claude co-author trailer.
 - Work in a capsule checkout (`/root/capsule/code`), then copy it into `capsules/<name>/code`, plus
   `.codeocean/app-panel.json` and `environment/`.
-- `origin/codeocean_capsules` is the source of truth (spatial_ingest lives there); pull before starting.
+- `origin/main` is the source of truth; pull before starting.
+- When a capsule's inputs, outputs or branch names change, update its row in the plugin's map,
+  `plugins/datascales-skills/skills/datascales-workflow/map.md`, and bump the plugin version.
 - As of 2026-11-05 this workstation had no gh or git credentials, so pushes failed; the user pushes.
 - The user publishes capsules in Code Ocean.
 - Before publishing:
@@ -85,7 +88,7 @@ capsules/
     └── .gitignore
 ```
 
-- **Development:** in a full DataScales clone (branch `codeocean_capsules`), where every capsule is
+- **Development:** in a full DataScales clone, where every capsule is
   visible side by side; on a workstation it may be at `/scratch/DataScales`.
 - **Updating a capsule checkout:** copy the capsule's `code/` entries, `environment/postInstall` and
   `.codeocean/resources.json` over their namesakes in the checkout (e.g. `/root/capsule`), and load
@@ -114,7 +117,7 @@ capsules/
 
   | Input | `qc` with `apply` | `process` notebooks |
   |---|---|---|
-  | icechunk | a new commit on `main` with only the curated cells (qc §4.10) | a commit on the branch read |
+  | icechunk | branch `qc` with only the curated cells; `main` is not touched (qc §4.10, revised in "Apply: where it goes") | a commit on the branch read |
   | plain zarr (writable or not) | a new zarr at the output path | a new full zarr in `/results` |
 
   - icechunk writes need write access: S3, a writable local repo, or a data-asset mount given its `origin`.
@@ -301,7 +304,7 @@ Run all three tracks before calling work done; subagents can run them in paralle
 3. `qc`, report mode: icechunk first, then plain zarr. Review the report on the rebuilt store.
 4. annizarr `subset` and `Repo.garbage_collect`: **not in 0.2.4**; qc apply streams its own subset
    meanwhile (qc §4.10).
-5. `qc`, apply mode: icechunk (a commit on `main`) first, then plain zarr.
+5. `qc`, apply mode: icechunk (branch `qc`) first, then plain zarr.
 6. `process`: built as a pipeline on 2026-10-30, **reworked into an environment + notebooks capsule on
    2026-11-02** (§10).
 7. Subtree-push each capsule to its own Code Ocean capsule.

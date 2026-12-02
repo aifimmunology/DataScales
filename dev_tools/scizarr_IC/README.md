@@ -1,7 +1,7 @@
 # scizarr-ic
 
 > **Legacy copy, kept for tracking.** This tool was merged into **AnniZarr**, which now lives in its own
-> repository: https://github.com/A-Jolly-Holly/annizarr (`pip install annizarr` once it is published). The code
+> repository: https://github.com/A-Jolly-Holly/annizarr (`pip install annizarr`). The code
 > below is frozen at its last standalone version (0.3.0) so the history stays reproducible; use annizarr
 > for anything new.
 >
@@ -18,7 +18,7 @@ a notebook or a script. Repos live in a local directory or an object store
 ## Install
 
 ```bash
-pip install .            # from tools/scizarr_IC
+pip install .            # from dev_tools/scizarr_IC
 pip install '.[s3]'      # adds boto3, only needed for Repo.copy to/from s3://
 ```
 

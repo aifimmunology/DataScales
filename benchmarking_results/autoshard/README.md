@@ -6,8 +6,8 @@ anndata's own writes (obs/var/obsm/…) auto-shard too. This measures the write-
 object-count cost against the read-latency effect, to pick the default (dense X is never
 auto-sharded — it keeps the explicit `x_shard_factor`, unaffected here).
 
-**Instrument:** [`tools/annizarr`](../../tools/annizarr/) CLI (`convert --auto-shard` /
-`--no-auto-shard`) to build the stores; [`tools/zarr-query-bench`](../../tools/zarr-query-bench/)
+**Instrument:** [annizarr](https://github.com/A-Jolly-Holly/annizarr) CLI (`convert --auto-shard` /
+`--no-auto-shard`) to build the stores; [`dev_tools/zarr-query-bench`](../../dev_tools/zarr-query-bench/)
 (`pixi run zarr-bench`) to read them. `results/` holds the raw per-run JSON.
 
 **Machine:** Apple M4 Pro (arm64), 12 physical cores, 24 GB RAM, macOS 26.5.2 (Darwin

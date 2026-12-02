@@ -12,8 +12,6 @@ details: the projects and capsules are still changing. Checked against `main` on
 
 ## Projects in the DataScales repository
 
-The README says `tools/`; the folder is `dev_tools/`.
-
 | Path | What it is | Read |
 |---|---|---|
 | `benchmarking_results/zarr_layouts/` | Read times for CSR, CSC and dense layouts, sorted against unsorted, read threading. Synthetic 2M × 34k cells on GCS | its `README.md` |

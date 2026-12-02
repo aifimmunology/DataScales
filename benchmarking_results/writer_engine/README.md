@@ -2,10 +2,10 @@
 
 AnniZarr Phase 3 rewrote the h5ad→zarr writers off dask onto stdlib
 `ThreadPoolExecutor`/`ProcessPoolExecutor` pools (Phase 3a/3b). This compares the two CLI
-**engines** — `tools/convert-to-zarr` (old, dask) vs `tools/annizarr` (new, dask-free) — on
-identical inputs and CLI flags, so only the store engine varies. `tools/convert-to-zarr` was
-retired in the monorepo merge; its source is preserved in history at `git show
-2dba863:tools/convert-to-zarr/`.
+**engines** — `convert-to-zarr` (old, dask) vs [annizarr](https://github.com/A-Jolly-Holly/annizarr) (new, dask-free) — on
+identical inputs and CLI flags, so only the store engine varies. A frozen copy of `convert-to-zarr` is in
+[`dev_tools/convert-to-zarr`](../../dev_tools/convert-to-zarr/README.md); the version benchmarked here is
+in history at `git show 2dba863:tools/convert-to-zarr/` (the folder was `tools/` then).
 
 **Instrument:**
 `writer_engine_bench.py`, retired from the tree ahead of annizarr's standalone split; recover it with

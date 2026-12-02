@@ -25,3 +25,11 @@ committed on `main` is skipped. Delete `REPO_PATH` to force a fresh run.
 
 Run with `pixi run python icechunk_rapids_demo.py` on the GPU node. Paths, cell-type
 column/value, and parallelism knobs are set in the config block at the top of the script.
+
+## Related
+
+- [annizarr](https://github.com/A-Jolly-Holly/annizarr) wraps the Icechunk calls an AnnData store needs
+  (`annizarr.Repo`, and `--ic` on its commands). Use it for new work.
+- The [`icechunk-analysis-history`](../plugins/datascales-skills/skills/icechunk-analysis-history/SKILL.md)
+  skill of the `datascales-skills` plugin teaches an AI agent the branch convention (every cell on
+  `main`, curated cells on `qc`, one branch per analysis) and its limits, such as one writer at a time.

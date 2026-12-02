@@ -23,11 +23,11 @@ A configurable converter for h5 data(currently only single cell) to Zarr stores,
 
 ## Install
 
-Requires Python 3.10+. Run commands from this tool's directory (`tools/convert-to-zarr`) after cloning.
+Requires Python 3.10+. Run commands from this tool's directory (`dev_tools/convert-to-zarr`) after cloning.
 
 **pixi (recommended)** — handles all dependencies automatically:
 ```bash
-cd tools/convert-to-zarr
+cd dev_tools/convert-to-zarr
 pixi install
 ```
 
@@ -193,7 +193,7 @@ pixi run -e dev pytest tests/ -v
 
 The suite runs on every PR to `main` (`.github/workflows/convert-to-zarr.yml`). It includes
 `tests/test_cli.py`, which drives the installed console script via subprocess to pin the
-surface out-of-repo consumers install against: the `tools/convert-to-zarr` path, the
+surface out-of-repo consumers install against: the `dev_tools/convert-to-zarr` path, the
 `convert-to-zarr` entry point, and the `convert-h5ad` flags. Moving the tool or renaming a
 flag is a breaking change for them.
 
