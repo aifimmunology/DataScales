@@ -4,11 +4,11 @@ Tools, capsules and findings for fast, memory-bounded storage and analysis of la
 single-cell and spatial data: one AnnData store on Zarr v3, versioned with Icechunk, read in
 blocks with Dask, analysed with RAPIDS on a GPU.
 
-## Allen Institue Internal Guide
+## Allen Institue Internal Doc Guide
 Please see [this](https://docs.google.com/document/d/11JMgXjHHFAKixMpC5xz3l481DFO3h6q4qu3ga0rwzLI/edit?usp=sharing) doc for information on if it makes sense to use
 these tools in your workflow, and how to use them. AIFI internal guide
 
-<br><br>
+<br>
 ## overview
 | You want to | Go to |
 |---|---|
