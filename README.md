@@ -4,6 +4,9 @@ Tools, capsules and findings for fast, memory-bounded storage and analysis of la
 single-cell and spatial data: one AnnData store on Zarr v3, versioned with Icechunk, read in
 blocks with Dask, analysed with RAPIDS on a GPU.
 
+Please see [this](https://docs.google.com/document/d/11JMgXjHHFAKixMpC5xz3l481DFO3h6q4qu3ga0rwzLI/edit?usp=sharing) doc for information on if it makes sense to use
+these tools in your workflow, and how to use them. AIFI internal guide
+
 | You want to | Go to |
 |---|---|
 | Build, edit or version a store | [annizarr](https://github.com/A-Jolly-Holly/annizarr) (`pip install annizarr`) |
